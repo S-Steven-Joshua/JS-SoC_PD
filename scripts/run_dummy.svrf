@@ -1,0 +1,18 @@
+LAYOUT SYSTEM GDSII
+LAYOUT PATH "chip_top_sealring.gds"
+LAYOUT PRIMARY "chip_top"
+
+DRC RESULTS DATABASE "chip_top_dummies.gds" GDSII
+DRC SUMMARY REPORT "dummy_fill.rpt"
+DRC MAXIMUM RESULTS ALL
+DRC MAXIMUM VERTEX 199
+
+#define 4LM
+
+#define AA_gen
+#define GC_gen
+#define M1_gen
+#define M2_gen
+#define M3_gen
+
+INCLUDE "/home/install/FOUNDRY/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/techs/ts18scl/calibre/t.00_00_01_scr/DUMMYFILL_TS18SL_SCL_CALIBRE"
