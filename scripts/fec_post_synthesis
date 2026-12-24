@@ -1,0 +1,107 @@
+set log file chip_top_lec.log -replace
+
+// Keep going if one command is rejected
+set dofile abort off
+
+read library /home/install/FOUNDRY/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/liberty/lib_flow_ss/tsl18fs120_scl_ss.lib \
+    -liberty -both
+
+// IO pads were not synthesized, so treat them as black boxes
+add notranslate modules pc3d01 pt3t03u -both
+
+// ------------------------------------------------------------
+// Golden: RTL
+// ------------------------------------------------------------
+read design \
+    adder.sv \
+    alu_decoder.sv \
+    alu.sv \
+    apb_master.sv \
+    apb_slave_pwm.sv \
+    apb_slave_timer.sv \
+    apb_slave_uart.sv \
+    baud_rate.sv \
+    bootloader.sv \
+    bridge.sv \
+    control_logic.sv \
+    controller.sv \
+    core.sv \
+    datapath.sv \
+    decoder_logic.sv \
+    d_ff.sv \
+    dmem.sv \
+    deserializer.sv \
+    extender.sv \
+    fifo_master.sv \
+    fifo.sv \
+    imem.sv \
+    main_decoder.sv \
+    master.sv \
+    mux_2.sv \
+    mux_3.sv \
+    normal.sv \
+    peripherial_ram.sv \
+    pwm.sv \
+    register_file.sv \
+    serializer.sv \
+    square.sv \
+    timer.sv \
+    uart_rx.sv \
+    uart_soc.sv \
+    uart_tx.sv \
+    top.sv \
+    pc3d01.v \
+    pt3t03u.v \
+    chip_top.sv \
+    -sv -golden
+
+set root module chip_top -golden
+
+// ------------------------------------------------------------
+// Revised: synthesized netlist
+// ------------------------------------------------------------
+read design \
+    pc3d01.v \
+    pt3t03u.v \
+    chip_top_final.v \
+    -verilog -revised
+
+set root module chip_top -revised
+
+report black box
+report floating signals -undriven -revised
+
+// ------------------------------------------------------------
+// Match the register optimizations done by Genus
+// ------------------------------------------------------------
+
+// Registers that never change were removed
+set flatten model -seq_constant
+set flatten model -seq_constant_x_to 0
+
+// Duplicate registers were merged
+set flatten model -hier_seq_merge
+
+// Let Conformal fix remaining setup differences itself
+set analyze option -auto
+
+// ------------------------------------------------------------
+// Compare
+// ------------------------------------------------------------
+set system mode lec
+
+report unmapped points -summary
+report unmapped points -notmapped
+
+add compare point -all
+compare
+
+// ------------------------------------------------------------
+// Results
+// ------------------------------------------------------------
+report compare data -class nonequivalent
+report compare data -class abort
+report statistics
+report verification
+
+set gui on
