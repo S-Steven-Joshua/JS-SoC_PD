@@ -34,9 +34,10 @@
         (inst name="pad_bl_write" cell=pc3d01 place_status=fixed)
     )
 
-    # RIGHT: tx, bootloader_ready, wave, Power Set 3
+    # RIGHT: rx, tx, bootloader_ready, wave, Power Set 3
     (bottomright (inst name="corner_bottom_right" cell=pfrelr offset=0 orientation=R0 place_status=fixed))
     (right
+        (inst name="pad_rx"       cell=pc3d01 place_status=fixed)
         (inst name="pad_tx"       cell=pt3t03u place_status=fixed)
         (inst name="pad_bl_ready" cell=pt3t03u place_status=fixed)
         (inst name="pvdi_VDD_CORE_3"  cell=pvdi place_status=fixed)
