@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -32,7 +32,9 @@ module apb_slave_uart(
     //input logic master_ready,//from peripheral to ensure read is enabled
     //input logic [31:0] peri_data,//input for the peripheral data
     //output logic [31:0] p_data,//output for slave for write state
+    input logic rx,//chnages
     output logic tx,
+    output logic master_ready,
     output logic [31:0] pr_data,//output for the peripheral data
     //output logic pwrite_en,
     output logic        pready
@@ -44,7 +46,7 @@ logic [31:0] p_data;
 //logic [31:0] pr_data;
 logic [31:0] peri_data;
 logic pwrite_en;
-logic master_ready;
+//logic master_ready;
 always_ff @(posedge clk)
 begin
     if(!prstn) begin
@@ -85,7 +87,8 @@ end
                        .master_busy(master_busy),
                        .data_out(peri_data),
                        .tx(tx),
-                       .master_ready(master_ready)
+                       .master_ready(master_ready),
+                       .rx(rx)
                     );
 
 endmodule: apb_slave_uart

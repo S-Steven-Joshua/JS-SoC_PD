@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -23,6 +23,7 @@
 module top(
     input logic clk,
     input logic rst,
+    input logic rx,
     output logic tx,
     //output logic [31:0] write_data,data_add,
     //output logic mem_write,
@@ -34,6 +35,8 @@ module top(
     output logic wave1,
     output logic wave2
     );
+    logic data_sel;
+    logic [31:0] ram_data_out;
     logic [31:0] imem_data;
     logic [31:0] bootloader_data_out;
     logic [4:0] bootloader_address;
@@ -50,10 +53,10 @@ module top(
                .ready(bootloader_ready),.data_out(bootloader_data_out),.address(bootloader_address),.sel(bootloader_sel),.imem_write(imem_write),
                .hold(stall));
     core core1(.clk(clk),.rst(rst),.instr(instr),.read_data(read_data),.stall(stall),
-               .pc(pc),.alu_result(data_add),.write_data(write_data),.mem_write(memwrite));
+               .pc(pc),.alu_result(data_add),.write_data(write_data),.mem_write(memwrite),.data_sel(data_sel),.ram_data_out(ram_data_out));
     imem imem1(.clk(clk),.rst(rst),.a(imem_data),.boot_address(bootloader_address),.imem_write(imem_write),.hold(stall),.out(instr));
-    bridge bridge1(.clk(clk),.rst(rst),.addr(data_add),.data(write_data),.memwrite(memwrite),.dmem_write(mem_write),.pr_data(pr_data),.wave(wave),.tx(tx),
-                   .wave1(wave1),.wave2(wave2));
+    bridge bridge1(.clk(clk),.rst(rst),.instr(instr),.addr(data_add),.data(write_data),.memwrite(memwrite),.dmem_write(mem_write),.pr_data(pr_data),.wave(wave),.tx(tx),.rx(rx),
+                   .wave1(wave1),.wave2(wave2),.data_sel(data_sel),.ram_data_out(ram_data_out));
     dmem dmem1(.clk(clk),.a(data_add),.write_data(write_data),.mem_write(mem_write),.out(read_data));
     mux_2 bootloader_mux (.a(pc),.b(bootloader_data_out),.sel(bootloader_sel),.y(imem_data));
     always_comb begin

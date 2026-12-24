@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -29,7 +29,9 @@ module core(
     output logic [31:0] pc,
     output logic [31:0] alu_result,
     output logic [31:0] write_data,
-    output logic mem_write
+    output logic mem_write,
+    input logic data_sel,
+    input logic [31:0] ram_data_out
     );
     
     logic alu_src,reg_write,zero;
@@ -46,5 +48,6 @@ module core(
     datapath data(.clk(clk),.rst(rst),.result_src(result_src),.alu_src(alu_src),.stall(stall),
                   .pc_src(pc_src),.reg_write(reg_write),.imm_src(imm_src),.src_a(src_a),
                   .alu_con(alu_con),.instr(instr),.read_data(read_data),
-                  .zero(zero),.pc(pc),.alu_result(alu_result),.write_data(write_data));
+                  .zero(zero),.pc(pc),.alu_result(alu_result),.write_data(write_data),
+                  .data_sel(data_sel),.ram_data_out(ram_data_out));
 endmodule:core

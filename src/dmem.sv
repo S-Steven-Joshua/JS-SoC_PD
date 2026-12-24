@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -49,7 +49,7 @@ module dmem(
     input logic mem_write,
     output logic [31:0] out
     );
-    logic [31:0] ram[10:0];
+    logic [31:0] ram[15:0];
     assign out=ram[a[5:2]];
     always_comb begin
     if(|a[1:0]) begin

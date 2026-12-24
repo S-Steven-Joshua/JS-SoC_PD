@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -27,6 +27,8 @@ module fifo_master(
     input logic [63:0] data_in,
     output logic full,
     output logic [31:0] pr_data,
+    output logic master_ready,
+    input logic rx,//chnage
     output logic tx,
     output logic wave,
     output logic wave1,
@@ -53,7 +55,9 @@ module fifo_master(
                     .fifo_empty(empty),
                     .r_en(r_en),
                     .pr_data(pr_data),
+                    .rx(rx),
                     .tx(tx),
+                    .master_ready(master_ready),
                     .wave(wave),
                     .wave1(wave1),
                     .wave2(wave2)

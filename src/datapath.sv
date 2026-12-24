@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -36,9 +36,11 @@ module datapath(
     output logic zero,
     output logic [31:0] pc,
     output logic [31:0] alu_result,
-    output logic [31:0] write_data 
+    output logic [31:0] write_data ,
+    input logic data_sel,
+    input logic [31:0] ram_data_out
     );
-    
+    logic [31:0] temp_data;
     logic [31:0] pcplus4,pcjump,pcjalr,pcnext;
     logic [31:0] immext;
     logic [31:0] sra,srb;
@@ -62,6 +64,8 @@ module datapath(
     mux_2 mm2(.a(sra),.b(32'b0),.sel(src_a),.y(srca));
     alu alu1(.alu_con(alu_con),.a(srca),.b(srb),.zero(zero),.result(alu_result));//ALU 
     assign pcjalr={alu_result[31:1],1'b0};//alu_result directly for jalr
-    mux_3 m3(.a(alu_result),.b(read_data),.c(pcplus4),.sel(result_src),.y(result));//selection for register
+    
+    mux_2 mmm2(.a(read_data),.b(ram_data_out),.sel(data_sel),.y(temp_data));
+    mux_3 m3(.a(alu_result),.b(temp_data),.c(pcplus4),.sel(result_src),.y(result));//selection for register
     
 endmodule:datapath

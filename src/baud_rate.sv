@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -35,7 +35,7 @@ always_ff @(posedge clk) begin
         transmitter <= 13'd0;
         tx_en <= 1'b0;
     end
-    else if(transmitter == 13'd31) begin
+    else if(transmitter == 13'd303) begin
         transmitter <= 13'd0;
         tx_en <= 1'b1;
     end
@@ -50,7 +50,7 @@ always_ff @(posedge clk) begin
         receiver <= 9'd0;
         rx_en <= 1'b0;
     end
-    else if(receiver == 9'd1) begin
+    else if(receiver == 9'd18) begin
         receiver <= 9'd0;
         rx_en <= 1'b1;
     end

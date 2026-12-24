@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -27,6 +27,8 @@ module master(
     input logic [63:0] fifo_data,
     input logic fifo_empty,
     output logic [31:0] pr_data,
+    output logic master_ready,
+    input logic rx,//change
     output logic tx,
     output logic r_en,
     output logic wave,
@@ -68,7 +70,9 @@ module master(
                                    .pwrite(pwrite),
                                    .pwdata(pwdata),
                                    .pr_data(pr_data),
+                                   .rx(rx),//changes
                                    .tx(tx),
+                                   .master_ready(master_ready),
                                    .pready(pready_uart)
                                 );
     

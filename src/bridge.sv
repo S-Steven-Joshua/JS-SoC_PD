@@ -1,4 +1,4 @@
- 
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -23,21 +23,38 @@
 module bridge(
     input logic clk,
     input logic rst,
+    input logic [31:0] instr,
     input logic [31:0] addr,//alu result from the sw instruction,
     input logic [31:0] data,//write data rd2
     input logic memwrite,
     output logic dmem_write,
     output logic [31:0] pr_data,
+    output logic [31:0] ram_data_out,
+    output logic data_sel,
+    input logic rx,//chnage
     output logic tx,
     output logic wave,
     output logic wave1,
     output logic wave2
     );
+    logic uart_valid;
+    logic read_en;
     logic apb_range;
     logic [63:0] data_in;
     logic full;
     logic apb_write;
-    assign apb_range=(addr >=32'h4000_0000 && addr<=32'h4000_0014);
+    assign apb_range=(addr >=32'h4000_0000 && addr<32'h4000_0014);
+    assign read_en=((instr[6:0] == 7'h03 && instr[14:12] == 3'b010) && (addr >= 32'h4000_0040 && addr <= 32'h4000_0060));
+    assign data_sel=read_en;
+    logic master_ready;
+    
+    always_ff @(posedge clk)
+    begin
+        if(rst)
+            uart_valid<=1'b0;
+        else
+            uart_valid<=master_ready;
+     end
     always_comb
     begin
         dmem_write=0;
@@ -64,10 +81,21 @@ module bridge(
                             .data_in(data_in),
                             .full(full),
                             .pr_data(pr_data),
+                            .rx(rx),
                             .tx(tx),
+                            .master_ready(master_ready),
                             .wave(wave),
                             .wave1(wave1),
                             .wave2(wave2)
+                        );
+    peripherial_ram ram(
+                        .clk(clk),
+                        .rst(rst),
+                        .wr_en_uart(uart_valid),
+                        .data_in_uart(pr_data),
+                        .read_en(read_en),
+                        .address(addr[5:2]),
+                        .data_out(ram_data_out)
                         );
            
 endmodule:bridge

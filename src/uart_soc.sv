@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -25,6 +25,7 @@ module uart_soc(
     input logic rst,
     input logic [31:0] data_in,
     input logic wr_en,
+    input logic rx,//cahnges 
     output logic master_busy,
     output logic [31:0] data_out,
     output logic tx,
@@ -74,13 +75,26 @@ module uart_soc(
         .busy(busy)//output
     );
     
-    
+    logic rx_meta,rx_sync;
+    always_ff @(posedge clk)
+    begin
+        if(rst)
+            begin
+                rx_meta<=1'b1;
+                rx_sync<=1'b1;
+            end
+        else
+            begin
+                rx_meta<=rx;
+                rx_sync<=rx_meta;
+            end
+    end 
     uart_rx uart_rx1(
         .clk(clk),
         .rst(rst),
         .rdy_clr(rdy_clear),//input from deserializer
         .en(rx_en),
-        .rx(tx),
+        .rx(rx_sync),//chnaged to rx
         .rdy(ready),//output
         .data_out(data_rx)//output
     );
@@ -95,5 +109,9 @@ module uart_soc(
         .data_out(data_out),
         .master_ready(master_ready)
     );
+    
+    
+
+        
     
 endmodule:uart_soc

@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -78,7 +78,7 @@ module square #(parameter N=16)(
                             end
                         counting:
                             begin
-                                wave<=1'b0;
+                                //wave<=1'b0;
                                 if(!running)
                                     begin
                                     state<=idle;
@@ -92,7 +92,7 @@ module square #(parameter N=16)(
                                 else
                                     begin
                                     counter<=counter+1'b1;
-                                    wave<=1'b0;
+                                    //wave<=1'b0;
                                     end
                             end
                     default:state<=idle;

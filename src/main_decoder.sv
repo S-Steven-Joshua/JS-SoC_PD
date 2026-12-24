@@ -1,4 +1,4 @@
-
+`timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -82,7 +82,7 @@ always_comb begin
             controls = 13'b1_100_1_0_00_0_00_0_1;
 
         default:
-            controls = 13'bx;
+            controls = 13'b0;
 
     endcase
 end
