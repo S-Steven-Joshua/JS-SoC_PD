@@ -1,0 +1,54 @@
+set log file chip_top_postroute_lec.log -replace
+
+// Keep going if one command is rejected
+set dofile abort off
+
+read library /home/install/FOUNDRY/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/liberty/lib_flow_ss/tsl18fs120_scl_ss.lib \
+    -liberty -both
+
+// Treat all pads as black boxes
+add notranslate modules pc3d01 pt3t03u pvdi pv0i pvda pv0a -both
+
+// ------------------------------------------------------------
+// Golden: synthesized netlist
+// ------------------------------------------------------------
+read design \
+    pads.v \
+    chip_top_final.v \
+    -verilog -golden
+
+set root module chip_top -golden
+
+// ------------------------------------------------------------
+// Revised: post-route netlist
+// ------------------------------------------------------------
+read design \
+    pads.v \
+    chip_top_postlayout_h003_ant.v \
+    -verilog -revised
+
+set root module chip_top -revised
+
+report black box
+report floating signals -undriven -revised
+
+// ------------------------------------------------------------
+// Compare
+// ------------------------------------------------------------
+set system mode lec
+
+report unmapped points -summary
+report unmapped points -notmapped
+
+add compare point -all
+compare
+
+// ------------------------------------------------------------
+// Results
+// ------------------------------------------------------------
+report compare data -class nonequivalent
+report compare data -class abort
+report statistics
+report verification
+
+set gui on
